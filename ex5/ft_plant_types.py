@@ -146,54 +146,59 @@ class Vegetable(Plant):
         return f"Contain {self._nutritional_value}"
 
 
-flower_data = [
-    ("Rose", 25, 30, "Red"),
-    ("Sunflower", 80, 45, "Yellow"),
+def main():
+    flower_data = [
+        ("Rose", 25, 30, "Red"),
+        ("Sunflower", 80, 45, "Yellow"),
+        ]
+
+    vegetable_data = [
+        ("Cabbage", 25, 30, "Spring", "Iron"),
+        ("Sunflower", 80, 45, "Summer", "Omega 3"),
+        ]
+
+    tree_data = [
+        ("Oak", 200, 365, 10),
+        ("Birsh", 1000, 420, 30),
     ]
 
-vegetable_data = [
-    ("Cabbage", 25, 30, "Spring", "Iron"),
-    ("Sunflower", 80, 45, "Summer", "Omega 3"),
-    ]
+    plants_dict = {}
 
-tree_data = [
-    ("Oak", 200, 365, 10),
-    ("Birsh", 1000, 420, 30),
-    ]
+    print("=== Garden Plant Types ===")
+    for name, height, age, color in flower_data:
+        new_plant = Flower()
+        new_plant.set_name(name)
+        new_plant.set_height(height)
+        new_plant.set_age(age)
+        new_plant.set_color(color)
+        plants_dict[name] = new_plant
+        print("\n")
 
-plants_dict = {}
+    for name, height, age, harvest_season, nutritional_value in vegetable_data:
+        new_plant = Vegetable()
+        new_plant.set_name(name)
+        new_plant.set_height(height)
+        new_plant.set_age(age)
+        new_plant.set_harvest_season(harvest_season)
+        new_plant.set_nutritional_value(nutritional_value)
+        plants_dict[name] = new_plant
+        print("\n")
 
-print("=== Garden Plant Types ===")
-for name, height, age, color in flower_data:
-    new_plant = Flower()
-    new_plant.set_name(name)
-    new_plant.set_height(height)
-    new_plant.set_age(age)
-    new_plant.set_color(color)
-    plants_dict[name] = new_plant
+    for name, height, age, trunk_diameter in tree_data:
+        new_plant = Tree()
+        new_plant.set_name(name)
+        new_plant.set_height(height)
+        new_plant.set_age(age)
+        new_plant.set_trunk_diameter(trunk_diameter)
+        plants_dict[name] = new_plant
+        print("\n")
+
+    plants_dict["Rose"].get_info()
     print("\n")
-
-for name, height, age, harvest_season, nutritional_value in vegetable_data:
-    new_plant = Vegetable()
-    new_plant.set_name(name)
-    new_plant.set_height(height)
-    new_plant.set_age(age)
-    new_plant.set_harvest_season(harvest_season)
-    new_plant.set_nutritional_value(nutritional_value)
-    plants_dict[name] = new_plant
+    plants_dict["Cabbage"].get_info()
     print("\n")
+    plants_dict["Oak"].get_info()
 
-for name, height, age, trunk_diameter in tree_data:
-    new_plant = Tree()
-    new_plant.set_name(name)
-    new_plant.set_height(height)
-    new_plant.set_age(age)
-    new_plant.set_trunk_diameter(trunk_diameter)
-    plants_dict[name] = new_plant
-    print("\n")
 
-plants_dict["Rose"].get_info()
-print("\n")
-plants_dict["Cabbage"].get_info()
-print("\n")
-plants_dict["Oak"].get_info()
+if __name__ == "__main__":
+    main()

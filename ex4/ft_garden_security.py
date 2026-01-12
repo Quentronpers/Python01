@@ -48,26 +48,30 @@ class SecurePlant:
         return f"{self._height}cm"
 
 
-plants_data = [
-    ("Rose", 25, 30),
-    ("Oak", 200, 365),
-    ("Cactus", 5, 90),
-    ("Sunflower", 80, 45),
-    ("Fern", 15, 120)
-    ]
+def main():
+    plants_data = [
+        ("Rose", 25, 30),
+        ("Oak", 200, 365),
+        ("Cactus", 5, 90),
+        ("Sunflower", 80, 45),
+        ("Fern", 15, 120)
+        ]
+    plants_dict = {}
 
-plants_dict = {}
+    print("=== Garden Security System ===")
+    for name, height, age in plants_data:
+        new_plant = SecurePlant()
+        new_plant.set_name(name)
+        new_plant.set_height(height)
+        new_plant.set_age(age)
+        plants_dict[name] = new_plant
+        print("\n")
 
-print("=== Garden Security System ===")
-for name, height, age in plants_data:
-    new_plant = SecurePlant()
-    new_plant.set_name(name)
-    new_plant.set_height(height)
-    new_plant.set_age(age)
-    plants_dict[name] = new_plant
+    plants_dict["Rose"].set_height(-5)
     print("\n")
 
-plants_dict["Rose"].set_height(-5)
-print("\n")
+    print(plants_dict["Rose"].get_info())
 
-print(plants_dict["Rose"].get_info())
+
+if __name__ == "__main__":
+    main()

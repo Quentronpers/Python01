@@ -18,18 +18,23 @@ class Plant:
         return f"{self.name}: {self.height}cm, {self.days_old} days old"
 
 
-rose = Plant(name="Rose", height=25, days_old=30, growth_rate=1)
-sunflower = Plant(name="Sunflower", height=80, days_old=45, growth_rate=4)
-cactus = Plant(name="Cactus", height=15, days_old=120, growth_rate=2)
-print("=== Day 1 ===")
-print(rose.get_info())
-print(sunflower.get_info())
-print(cactus.get_info())
-days_passed = 6
-rose.age(days_passed)
-sunflower.age(days_passed)
-cactus.age(days_passed)
-print(f"=== Day {days_passed + 1} ===")
-print(rose.get_info())
-print(sunflower.get_info())
-print(cactus.get_info())
+def main():
+    rose = Plant(name="Rose", height=25, days_old=30, growth_rate=1)
+    sunflower = Plant(name="Sunflower", height=80, days_old=45, growth_rate=4)
+    cactus = Plant(name="Cactus", height=15, days_old=120, growth_rate=2)
+    print("=== Day 1 ===")
+    print(rose.get_info())
+    print(sunflower.get_info())
+    print(cactus.get_info())
+    days_passed = 6
+    rose.age(days_passed)
+    sunflower.age(days_passed)
+    cactus.age(days_passed)
+    print(f"=== Day {days_passed + 1} ===")
+    print(rose.get_info())
+    print(sunflower.get_info())
+    print(cactus.get_info())
+
+
+if __name__ == "__main__":
+    main()

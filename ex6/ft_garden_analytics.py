@@ -116,35 +116,38 @@ class GardenManager:
         return score
 
 
-print("=== Garden Management System Demo ===\n")
+def main():
+    print("=== Garden Management System Demo ===\n")
 
-alice_garden = GardenManager("Alice")
+    alice_garden = GardenManager("Alice")
 
-p1 = Plant("Oak Tree", 100)
-p2 = FloweringPlant("Rose", 25, "red", blooming=True)
-p3 = PrizeFlower("Sunflower", 50, "yellow", blooming=True, points=10)
+    p1 = Plant("Oak Tree", 100)
+    p2 = FloweringPlant("Rose", 25, "red", blooming=True)
+    p3 = PrizeFlower("Sunflower", 50, "yellow", blooming=True, points=10)
 
-alice_garden.add_plant(p1)
-alice_garden.add_plant(p2)
-alice_garden.add_plant(p3)
-print("")
+    alice_garden.add_plant(p1)
+    alice_garden.add_plant(p2)
+    alice_garden.add_plant(p3)
+    print("")
 
-alice_garden.help_all_grow()
-print("")
+    alice_garden.help_all_grow()
+    print("")
 
-alice_garden.print_report()
-print("")
+    alice_garden.print_report()
+    print("")
 
-print(f"Height validation test: {GardenManager.validate_height(150)}")
+    print(f"Height validation test: {GardenManager.validate_height(150)}")
 
-alice_score = (GardenManager.calculate_score(101, False, False) +
-               GardenManager.calculate_score(26, True, False) +
-               GardenManager.calculate_score(51, False, True))
+    alice_score = (GardenManager.calculate_score(101, False, False) +
+                   GardenManager.calculate_score(26, True, False) +
+                   GardenManager.calculate_score(51, False, True))
 
-bob_score = GardenManager.calculate_score(92, False, False)
+    bob_score = GardenManager.calculate_score(92, False, False)
 
-print(f"Garden scores - Alice: {alice_score}, Bob: {bob_score}")
+    print(f"Garden scores - Alice: {alice_score}, Bob: {bob_score}")
 
-bob_garden = GardenManager("Bob")
+    print(GardenManager.create_garden_network())
 
-print(GardenManager.create_garden_network())
+
+if __name__ == "__main__":
+    main()
