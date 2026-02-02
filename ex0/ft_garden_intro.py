@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 
 def main() -> None:
+    """
+    Main function to display basic plant information.
+    """
     name: str = "Rose"
     height: int = 25
     age: int = 30

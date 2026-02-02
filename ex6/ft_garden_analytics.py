@@ -66,7 +66,7 @@ class GardenManager:
                     flowering += 1
                 elif isinstance(p, Plant):
                     regular += 1
-            return f"Plant types: {regular} regular, {flowering} flowering,"\
+            return f"Plant types: {regular} regular, {flowering} flowering, "\
                    f"{prize} prize flowers"
 
         def get_total_growth(self, plants: list) -> str:
