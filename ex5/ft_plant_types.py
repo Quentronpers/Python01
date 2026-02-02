@@ -5,16 +5,16 @@ class Plant:
     MAX_AGE = 29200000
     MAX_HEIGHT = 30000
 
-    def __init__(self, name="Unknown", height=0, days_old=0):
+    def __init__(self, name: str="Unknown", height: int=0, days_old: int=0) -> None:
         self._name = name
         self._height = height
         self._days_old = days_old
 
-    def set_name(self, input_name):
+    def set_name(self, input_name: str)-> None:
         self._name = input_name
         print(f"Plant created: {self._name}")
 
-    def set_age(self, input_days_old):
+    def set_age(self, input_days_old: int)-> None:
         if 0 < input_days_old < self.MAX_AGE:
             self._days_old = input_days_old
             print(f"Age updated for {self.get_name()} : "
@@ -24,7 +24,7 @@ class Plant:
                   f"{input_days_old} [KO]")
             print("Security : age out of bound")
 
-    def set_height(self, input_height):
+    def set_height(self, input_height: int) -> None:
         if 0 < input_height < self.MAX_HEIGHT:
             self._height = input_height
             print(f"Height updated for {self.get_name()} : "
@@ -34,25 +34,25 @@ class Plant:
                   f"{input_height} [KO]")
             print("Security : height out of bound")
 
-    def get_global_info(self):
+    def get_global_info(self) -> str:
         return f"{self.get_height()}, {self.get_age()}"
 
-    def get_name(self):
+    def get_name(self) -> str:
         return f"{self._name}"
 
-    def get_age(self):
+    def get_age(self) -> str:
         return f"{self._days_old} days"
 
-    def get_height(self):
+    def get_height(self) -> str:
         return f"{self._height}cm"
 
 
 class Flower(Plant):
-    def __init__(self, name="Unknown", height=0, days_old=0, color="Unknown"):
+    def __init__(self, name: str="Unknown", height: int=0, days_old: int=0, color: str="Unknown") -> None:
         super().__init__(name, height, days_old)
         self._color = color
 
-    def set_color(self, input_color):
+    def set_color(self, input_color: str) -> None:
         if isinstance(input_color, str):
             self._color = input_color
             print(f"Color updated for {self.get_name()} : "
@@ -62,16 +62,16 @@ class Flower(Plant):
                   f"{input_color} [KO]")
             print("Security : Color must be a string")
 
-    def get_info(self):
+    def get_info(self) -> str:
         print(f"{self.get_name()} (Flower) : {self.get_global_info()}, "
               f"{self.get_color()}")
         self.bloom()
 
-    def bloom(self):
+    def bloom(self) -> str:
         if self._days_old >= 30:
             print(f"{self.get_name()} is blooming beautifully!")
 
-    def get_color(self):
+    def get_color(self) -> str:
         return f"{self._color} color"
 
 
@@ -79,11 +79,11 @@ class Tree(Plant):
 
     MAX_TRUNK = 3100
 
-    def __init__(self, name="Unknown", height=0, days_old=0, trunk_diameter=0):
+    def __init__(self, name: str="Unknown", height: int=0, days_old: int=0, trunk_diameter: int=0) -> None:
         super().__init__(name, height, days_old)
         self._trunk_diameter = trunk_diameter
 
-    def set_trunk_diameter(self, input_trunk_diameter):
+    def set_trunk_diameter(self, input_trunk_diameter: int) -> None:
         if 0 < input_trunk_diameter < self.MAX_TRUNK:
             self._trunk_diameter = input_trunk_diameter
             print(f"Trunk diameter updated for {self.get_name()} : "
@@ -93,28 +93,28 @@ class Tree(Plant):
                   f"{input_trunk_diameter} [KO]")
             print("Security : Trunk diameter out of bound")
 
-    def get_info(self):
+    def get_info(self) -> None:
         print(f"{self.get_name()} (Tree) : {self.get_global_info()}, "
               f"{self.get_trunk_diameter()}")
         self.produce_shade()
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         print(f"{self.get_name()} provides "
               f"{int(self._height * self._trunk_diameter / 500)} "
               "square meters of shade")
 
-    def get_trunk_diameter(self):
+    def get_trunk_diameter(self) -> str:
         return f"{self._trunk_diameter} cm diameter"
 
 
 class Vegetable(Plant):
-    def __init__(self, name="Unknown", height=0, days_old=0,
-                 harvest_season="Unknown", nutritional_value="Unknown"):
+    def __init__(self, name: str="Unknown", height: int=0, days_old: int=0,
+                 harvest_season: str="Unknown", nutritional_value: str="Unknown") -> None:
         super().__init__(name, height, days_old)
         self._harvest_season = harvest_season
         self._nutritional_value = nutritional_value
 
-    def set_harvest_season(self, input_harvest_season):
+    def set_harvest_season(self, input_harvest_season: str) -> None:
         if isinstance(input_harvest_season, str):
             self._harvest_season = input_harvest_season
             print(f"Harvest season updated for {self.get_name()} : "
@@ -124,7 +124,7 @@ class Vegetable(Plant):
                   f"{input_harvest_season} [KO]")
             print("Security : Harvest season must be a string")
 
-    def set_nutritional_value(self, input_nutritional_value):
+    def set_nutritional_value(self, input_nutritional_value: str) -> None:
         if isinstance(input_nutritional_value, str):
             self._nutritional_value = input_nutritional_value
             print(f"Nutritional value updated for {self.get_name()} : "
@@ -134,19 +134,19 @@ class Vegetable(Plant):
                   f"{input_nutritional_value} [KO]")
             print("Security : Nutritional value must be a string")
 
-    def get_info(self):
+    def get_info(self) -> None:
         print(f"{self.get_name()} (Vegetable) : {self.get_global_info()}, "
               f"{self.get_harvest_season()}")
         print(f"{self.get_name()} {self.get_nutritional_value()}")
 
-    def get_harvest_season(self):
+    def get_harvest_season(self) -> str:
         return f"Harvest during {self._harvest_season}"
 
-    def get_nutritional_value(self):
+    def get_nutritional_value(self) -> str:
         return f"Contain {self._nutritional_value}"
 
 
-def main():
+def main() -> None:
     flower_data = [
         ("Rose", 25, 30, "Red"),
         ("Sunflower", 80, 45, "Yellow"),

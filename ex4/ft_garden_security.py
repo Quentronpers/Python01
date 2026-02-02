@@ -5,50 +5,50 @@ class SecurePlant:
     MAX_AGE = 29200000
     MAX_HEIGHT = 30000
 
-    def __init__(self, name="Unknown", height=0, days_old=0):
+    def __init__(self, name: str="Unknown", height: int=0, days_old: int=0) -> None:
         self._name = name
         self._height = height
         self._days_old = days_old
 
-    def set_name(self, input_name):
+    def set_name(self, input_name: str) -> None:
         self._name = input_name
         print(f"Plant created: {self._name}")
 
-    def set_age(self, input_days_old):
+    def set_age(self, input_days_old: int) -> None:
         if 0 < input_days_old < self.MAX_AGE:
             self._days_old = input_days_old
             print(f"Age updated for {self.get_name()} : "
-                  f"{self._days_old} Days old [OK]")
+                  f"{self._days_old} days [OK]")
         else:
             print(f"Impossible age for {self.get_name()} ! Attempted = "
-                  f"{input_days_old} [KO]")
+                  f"{input_days_old} [REJECTED]")
             print("Security : age out of bound")
 
-    def set_height(self, input_height):
+    def set_height(self, input_height: int) -> None:
         if 0 < input_height < self.MAX_HEIGHT:
             self._height = input_height
             print(f"Height updated for {self.get_name()} : "
-                  f"{self._height} Days old [OK]")
+                  f"{self._height}cm [OK]")
         else:
             print(f"Impossible height for {self.get_name()} ! Attempted = "
-                  f"{input_height} [KO]")
+                  f"{input_height} [REJECTED]")
             print("Security : height out of bound")
 
-    def get_info(self):
+    def get_info(self) -> str:
         return f"Current plant: {self.get_name()} ({self.get_height()},"\
                  f" {self.get_age()})"
 
-    def get_name(self):
+    def get_name(self) -> str:
         return f"{self._name}"
 
-    def get_age(self):
+    def get_age(self) -> str:
         return f"{self._days_old} days"
 
-    def get_height(self):
+    def get_height(self) -> str:
         return f"{self._height}cm"
 
 
-def main():
+def main() -> None:
     plants_data = [
         ("Rose", 25, 30),
         ("Oak", 200, 365),

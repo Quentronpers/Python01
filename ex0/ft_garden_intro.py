@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-def main():
+def main() -> None:
     name: str = "Rose"
     height: int = 25
     age: int = 30
