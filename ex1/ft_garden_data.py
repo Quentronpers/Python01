@@ -7,11 +7,11 @@ class Plant:
     def __init__(self, name: str, height: int, age: int) -> None:
         """Initializes a new Plant instance.
 
-		Args:
-			name (str): plant name
-			height (int): plant height
-			age (int): plant age
-		"""
+        Args:
+            name (str): plant name
+            height (int): plant height
+            age (int): plant age
+        """
         self.name = name
         self.height = height
         self.age = age
