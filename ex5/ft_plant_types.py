@@ -53,7 +53,7 @@ class Plant:
         if 0 < input_height < self.MAX_HEIGHT:
             self._height = input_height
             print(f"Height updated for {self.get_name()} : "
-                  f"{self._height} Days old [OK]")
+                  f"{self._height}cm [OK]")
         else:
             print(f"Impossible height for {self.get_name()} ! Attempted = "
                   f"{input_height} [KO]")
@@ -121,11 +121,8 @@ class Flower(Plant):
                   f"{input_color} [KO]")
             print("Security : Color must be a string")
 
-    def get_info(self) -> str:
+    def get_info(self) -> None:
         """Displays flower information.
-
-        Returns:
-            str: flower information
         """
         print(f"{self.get_name()} (Flower) : {self.get_global_info()}, "
               f"{self.get_color()}")

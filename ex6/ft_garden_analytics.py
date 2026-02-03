@@ -23,7 +23,7 @@ class Plant:
         Args:
             cm (int): The number of centimeters to grow the plant.
         """
-        if self._height + cm < self.MAX_HEIGHT:
+        if self._height < self._height + cm < self.MAX_HEIGHT:
             self._height += cm
             self._growth_tracker += cm
             print(f"{self._name} grew {cm}cm")
